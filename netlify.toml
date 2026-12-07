@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Locally the server receives every request that isn't a static file (its `path`
+# setting is not applied by the CLI), so `netlify dev` serves the built site.
+[dev]
+  framework = "#static"
+  publish = "dist"
+  port = 8888
